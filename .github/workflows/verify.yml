@@ -14,6 +14,11 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x, 22.x]
+        rollup-version: [3, 4, 5]
+        exclude:
+          # Rollup 5 requires Node >= 22.22
+          - node-version: 20.x
+            rollup-version: 5
 
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +28,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Installing dependencies
         run: npm ci
+      - name: Installing Rollup ${{ matrix.rollup-version }}
+        run: npm i --no-save rollup@${{ matrix.rollup-version }}
       - name: Checking formatting with Prettier
         run: npm run format:check
       - name: Checking code with ESLint
